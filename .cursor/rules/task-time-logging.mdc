@@ -1,0 +1,28 @@
+---
+description: Persist completed-task timings and base future estimates on agent log data, not human timelines.
+alwaysApply: true
+---
+
+# Task Time Logging
+
+## After every completed task
+
+Append an entry to `.cursor/task-time-log.md` (create the file if missing). Each entry must include:
+
+- **Date/time** (UTC, ISO-8601 or `YYYY-MM-DD HH:MM UTC`)
+- **Task summary** (one short line of what was done)
+- **Elapsed time** (wall-clock duration for the agent run)
+- **Agents** (how many agents ran: primary + any subagents)
+- **Model** (which model handled the work)
+
+Keep entries newest-first or oldest-first consistently; prefer newest-first under a short header. Do not log secrets, tokens, private message contents, or credentials.
+
+## Before any time estimate
+
+Before giving a duration estimate for future work:
+
+1. Read `.cursor/task-time-log.md`.
+2. Base the estimate on logged **agent** timings for similar tasks.
+3. Do **not** default to human coding timelines from training data (hours/days of human effort). Prefer minutes-to-hours agent ranges grounded in this repo's log.
+
+If the log is empty or has no comparable entries, say so and give a low-confidence agent-oriented range rather than a human schedule.
